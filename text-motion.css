@@ -1,0 +1,56 @@
+.fm-ready .fm-item {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity .34s ease-out, transform .34s ease-out;
+  will-change: opacity, transform;
+}
+.fm-ready .fm-item.fm-visible {
+  opacity: 1;
+  transform: none;
+  will-change: auto;
+}
+.hero h1.fm-item {
+  opacity: 1;
+  transform: none;
+}
+body :is(button,a.button,a.header-cta,.model-actions a):not(:disabled) {
+  transition: transform .22s cubic-bezier(.2,.7,.2,1), translate .22s cubic-bezier(.2,.7,.2,1), scale .13s ease, box-shadow .22s ease, background .22s ease, border-color .22s ease, color .22s ease;
+}
+@media (hover:hover) and (pointer:fine) {
+  body :is(button,a.button,a.header-cta,.model-actions a):not(:disabled):hover {
+    translate: 0 -4px;
+    box-shadow: 0 10px 24px #0003, inset 0 1px #ffffff20;
+  }
+}
+body :is(button,a.button,a.header-cta,.model-actions a):not(:disabled):active {
+  translate: 0 0;
+  scale: .96;
+  box-shadow: 0 2px 7px #0002, inset 0 1px 3px #0002;
+}
+body .whatsapp {
+  animation: pulse 2.8s ease-in-out infinite;
+  transform-origin: center;
+  will-change: transform, opacity;
+  transition: scale .15s ease, opacity .25s ease, transform .25s ease;
+  box-shadow: 0 5px 22px #0003;
+}
+body .whatsapp.is-hidden {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transform: translateY(12px) scale(.88) !important;
+  animation-play-state: paused;
+}
+.whatsapp::before { animation: none; border: 0; opacity: 0; }
+@keyframes pulse {
+  0% { transform: scale(1); box-shadow: 0 5px 22px #0003, 0 0 0 0 #25d36660; }
+  45% { transform: scale(1.075); box-shadow: 0 8px 26px #0003, 0 0 0 14px #25d36600; }
+  65% { transform: scale(1.025); box-shadow: 0 6px 23px #0003, 0 0 0 18px #25d36600; }
+  100% { transform: scale(1); box-shadow: 0 5px 22px #0003, 0 0 0 0 #25d36600; }
+}
+body .whatsapp:active { animation-play-state: paused; scale: .94; }
+body .whatsapp:focus-visible { outline: 3px solid #25d366; outline-offset: 6px; }
+@media (prefers-reduced-motion: reduce) {
+  .fm-ready .fm-item { opacity: 1 !important; transform: none !important; transition: none !important; }
+  body .whatsapp { animation: none !important; will-change: auto; }
+  body :is(button,a.button,a.header-cta,.model-actions a):not(:disabled) { translate: none !important; scale: 1 !important; transition: none !important; }
+}
